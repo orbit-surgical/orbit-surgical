@@ -5,12 +5,12 @@
 
 from orbit.surgical.assets import ORBITSURGICAL_ASSETS_DATA_DIR
 
-from omni.isaac.lab.assets import RigidObjectCfg
-from omni.isaac.lab.sensors import FrameTransformerCfg
-from omni.isaac.lab.sensors.frame_transformer.frame_transformer_cfg import OffsetCfg
-from omni.isaac.lab.sim.schemas.schemas_cfg import RigidBodyPropertiesCfg
-from omni.isaac.lab.sim.spawners.from_files.from_files_cfg import UsdFileCfg
-from omni.isaac.lab.utils import configclass
+from isaaclab.assets import RigidObjectCfg
+from isaaclab.sensors import FrameTransformerCfg
+from isaaclab.sensors.frame_transformer.frame_transformer_cfg import OffsetCfg
+from isaaclab.sim.schemas.schemas_cfg import RigidBodyPropertiesCfg
+from isaaclab.sim.spawners.from_files.from_files_cfg import UsdFileCfg
+from isaaclab.utils import configclass
 
 from orbit.surgical.tasks.surgical.handover import mdp
 from orbit.surgical.tasks.surgical.handover.handover_env_cfg import HandoverEnvCfg
@@ -18,7 +18,7 @@ from orbit.surgical.tasks.surgical.handover.handover_env_cfg import HandoverEnvC
 ##
 # Pre-defined configs
 ##
-from omni.isaac.lab.markers.config import FRAME_MARKER_CFG  # isort: skip
+from isaaclab.markers.config import FRAME_MARKER_CFG  # isort: skip
 from orbit.surgical.assets.psm import PSM_CFG  # isort: skip
 
 
@@ -27,7 +27,6 @@ class BlockHandoverEnvCfg(HandoverEnvCfg):
     def __post_init__(self):
         # post init of parent
         super().__post_init__()
-
         # Set PSM as robot
         self.scene.robot_1 = PSM_CFG.replace(prim_path="{ENV_REGEX_NS}/Robot_1")
         self.scene.robot_1.init_state.pos = (0.2, 0.0, 0.15)
